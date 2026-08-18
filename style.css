@@ -1,0 +1,1082 @@
+/* ============================================================
+   48 Laws of Power — Design System: "Dark Authority"
+   ============================================================
+   Palette: Obsidian, Charcoal, Antique Gold, Blood Crimson
+   Typography: Cormorant Garamond (serif) + DM Sans (sans)
+   Aesthetic: Dark luxury, old-world authority, aged manuscript
+   ============================================================ */
+
+/* ── Design Tokens ──────────────────────────────────────────── */
+
+:root {
+  /* Primary */
+  --obsidian: #0D0D0D;
+  --charcoal: #1A1A1A;
+  --blood-crimson: #8B0000;
+  --antique-gold: #C9A84C;
+
+  /* Secondary */
+  --parchment: #E8DEC8;
+  --faded-gold: #7A6432;
+  --dark-crimson: #4A0000;
+  --ash: #5A5A5A;
+
+  /* Derived */
+  --parchment-dim: #B8AD99;
+  --charcoal-light: #222222;
+  --gold-muted: #A08840;
+
+  /* Effects */
+  --gold-glow: 0 0 20px rgba(201, 168, 76, 0.12);
+  --gold-glow-lg: 0 0 30px rgba(201, 168, 76, 0.18), 0 0 60px rgba(201, 168, 76, 0.06);
+  --crimson-glow: 0 0 15px rgba(139, 0, 0, 0.2);
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+
+  /* Typography */
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-sans: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+
+  /* Layout */
+  --max-width: 1200px;
+  --reading-width: 680px;
+  --nav-height: 64px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+}
+
+
+/* ── Reset & Base ───────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--parchment);
+  background-color: var(--obsidian);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--antique-gold);
+  color: var(--obsidian);
+}
+
+::-moz-selection {
+  background: var(--antique-gold);
+  color: var(--obsidian);
+}
+
+
+/* ── Grain / Noise Overlay ──────────────────────────────────── */
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+
+/* ── Typography ─────────────────────────────────────────────── */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--antique-gold);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+p {
+  margin-bottom: 1.2em;
+}
+
+a {
+  color: var(--antique-gold);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+  color: var(--parchment);
+}
+
+strong,
+b {
+  font-weight: 500;
+  color: var(--parchment);
+}
+
+em,
+i {
+  font-style: italic;
+  color: var(--parchment-dim);
+}
+
+blockquote {
+  border-left: 2px solid var(--faded-gold);
+  padding-left: var(--space-lg);
+  margin: var(--space-xl) 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--parchment-dim);
+}
+
+
+/* ── Ornamental Dividers ────────────────────────────────────── */
+
+.ornament-line {
+  display: inline-block;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--faded-gold), transparent);
+  vertical-align: middle;
+}
+
+.ornament-diamond {
+  display: inline-block;
+  margin: 0 var(--space-md);
+  font-size: 0.5rem;
+  color: var(--antique-gold);
+  vertical-align: middle;
+  opacity: 0.7;
+}
+
+.section-ornament,
+.hero-ornament-top,
+.hero-ornament-bottom,
+.footer-ornament {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+
+/* ── Navigation ─────────────────────────────────────────────── */
+
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  background: rgba(13, 13, 13, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(122, 100, 50, 0.15);
+  transition: transform var(--duration-base) var(--ease-out),
+    background var(--duration-base) var(--ease-out);
+}
+
+.site-nav.nav-hidden {
+  transform: translateY(-100%);
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--antique-gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-brand:hover {
+  color: var(--antique-gold);
+}
+
+.nav-brand-numeral {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+}
+
+.nav-brand-divider {
+  opacity: 0.25;
+  font-weight: 300;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ash);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: var(--space-xs) 0;
+  position: relative;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--antique-gold);
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--antique-gold);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+
+/* ── Hero Section ───────────────────────────────────────────── */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-5xl) var(--space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle radial gradient warm spot */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 800px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-supratitle {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ash);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin-bottom: var(--space-3xl);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  color: var(--antique-gold);
+  margin-bottom: var(--space-3xl);
+  line-height: 1.05;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.hero-title-the {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  font-weight: 400;
+  color: var(--faded-gold);
+  margin-bottom: var(--space-sm);
+}
+
+.hero-title-number {
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 15vw, 12rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, var(--antique-gold) 30%, var(--faded-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 40px rgba(201, 168, 76, 0.15));
+}
+
+.hero-title-laws {
+  font-size: clamp(2rem, 5vw, 4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-weight: 600;
+  margin-top: -0.1em;
+}
+
+.hero-title-of {
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  text-transform: uppercase;
+  letter-spacing: 0.6em;
+  font-weight: 400;
+  color: var(--faded-gold);
+  margin: var(--space-xs) 0;
+}
+
+.hero-title-power {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+  background: linear-gradient(180deg, var(--antique-gold) 20%, var(--gold-muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-quote {
+  position: relative;
+  margin: var(--space-3xl) auto;
+  max-width: 500px;
+}
+
+.hero-quote-mark {
+  position: absolute;
+  top: -1.5rem;
+  left: -0.5rem;
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  color: var(--faded-gold);
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.hero-quote-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--parchment-dim);
+  margin: 0;
+}
+
+.hero-tagline {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ash);
+  max-width: 520px;
+  margin: 0 auto var(--space-3xl);
+  line-height: 1.9;
+}
+
+.hero-tagline em {
+  color: var(--parchment);
+  font-style: italic;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--antique-gold);
+  border: 1px solid var(--faded-gold);
+  padding: var(--space-md) var(--space-xl);
+  transition: all var(--duration-base) var(--ease-out);
+}
+
+.hero-cta:hover {
+  color: var(--obsidian);
+  background: var(--antique-gold);
+  border-color: var(--antique-gold);
+  box-shadow: var(--gold-glow);
+}
+
+.hero-cta-arrow {
+  font-size: 1rem;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.hero-cta:hover .hero-cta-arrow {
+  transform: translateY(3px);
+}
+
+
+/* ── Laws Index Section ─────────────────────────────────────── */
+
+.laws-index {
+  padding: var(--space-5xl) var(--space-xl);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-4xl);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  color: var(--antique-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: var(--space-md);
+}
+
+.section-subtitle {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--ash);
+  letter-spacing: 0.05em;
+}
+
+.laws-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: rgba(122, 100, 50, 0.1);
+}
+
+@media (min-width: 768px) {
+  .laws-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ── Law Card ───────────────────────────────────────────────── */
+
+.law-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding: var(--space-xl) var(--space-xl);
+  background: var(--obsidian);
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-out);
+  position: relative;
+  text-decoration: none;
+}
+
+.law-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--faded-gold);
+  opacity: 0.4;
+  transition: all var(--duration-base) var(--ease-out);
+}
+
+.law-card:hover {
+  background: var(--charcoal);
+}
+
+.law-card:hover::before {
+  background: var(--blood-crimson);
+  opacity: 1;
+  box-shadow: 0 0 8px rgba(139, 0, 0, 0.3);
+}
+
+.law-card-number {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--antique-gold);
+  min-width: 48px;
+  opacity: 0.6;
+  transition: opacity var(--duration-base) var(--ease-out);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.law-card:hover .law-card-number {
+  opacity: 1;
+}
+
+.law-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.law-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--parchment);
+  line-height: 1.4;
+  margin-bottom: var(--space-xs);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.law-card:hover .law-card-title {
+  color: var(--antique-gold);
+}
+
+.law-card-excerpt {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--ash);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* ── Law Detail View ────────────────────────────────────────── */
+
+.law-detail {
+  display: none;
+  padding: calc(var(--nav-height) + var(--space-4xl)) var(--space-xl) var(--space-5xl);
+}
+
+.law-detail.active {
+  display: block;
+}
+
+.law-detail-inner {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+}
+
+/* Law detail header */
+.law-header {
+  text-align: center;
+  margin-bottom: var(--space-4xl);
+  padding-bottom: var(--space-3xl);
+  border-bottom: 1px solid rgba(122, 100, 50, 0.15);
+}
+
+.law-header-number {
+  font-family: var(--font-serif);
+  font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+  font-weight: 400;
+  color: var(--faded-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  margin-bottom: var(--space-lg);
+  display: block;
+}
+
+.law-header-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 600;
+  color: var(--antique-gold);
+  line-height: 1.2;
+  margin-bottom: var(--space-2xl);
+}
+
+.law-header-quote {
+  position: relative;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-2xl);
+}
+
+.law-header-quote::before {
+  content: '"';
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  color: var(--faded-gold);
+  opacity: 0.25;
+  line-height: 1;
+}
+
+.law-header-quote p {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--parchment-dim);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Law sections */
+.law-section {
+  margin-bottom: var(--space-3xl);
+}
+
+.law-section-heading {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--antique-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid rgba(122, 100, 50, 0.15);
+}
+
+.law-section-content {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--parchment);
+  line-height: 1.9;
+}
+
+.law-section-content p {
+  margin-bottom: 1.4em;
+}
+
+.law-section-content ul,
+.law-section-content ol {
+  margin: var(--space-lg) 0;
+  padding-left: var(--space-lg);
+}
+
+.law-section-content li {
+  margin-bottom: var(--space-md);
+  line-height: 1.8;
+  color: var(--parchment);
+}
+
+.law-section-content li::marker {
+  color: var(--faded-gold);
+}
+
+.law-section-content strong {
+  font-weight: 500;
+  color: var(--parchment);
+}
+
+/* One-line reminder — special styling */
+.law-section.reminder {
+  margin-top: var(--space-4xl);
+  padding-top: var(--space-3xl);
+  border-top: 1px solid rgba(122, 100, 50, 0.15);
+  text-align: center;
+}
+
+.law-section.reminder .law-section-content blockquote,
+.law-section.reminder .law-section-content p {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--antique-gold);
+  border: none;
+  padding: 0;
+  text-align: center;
+}
+
+/* Law navigation */
+.law-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-5xl);
+  padding-top: var(--space-2xl);
+  border-top: 1px solid rgba(122, 100, 50, 0.12);
+}
+
+.law-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--ash);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  padding: var(--space-md);
+  transition: color var(--duration-fast) var(--ease-out);
+  max-width: 45%;
+}
+
+.law-nav-link:hover {
+  color: var(--antique-gold);
+}
+
+.law-nav-link.next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.law-nav-label {
+  font-size: 0.65rem;
+  color: var(--ash);
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+}
+
+.law-nav-title {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--parchment-dim);
+  text-transform: none;
+  letter-spacing: 0;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.law-nav-link:hover .law-nav-title {
+  color: var(--antique-gold);
+}
+
+.law-nav-back {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--ash);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid rgba(122, 100, 50, 0.2);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.law-nav-back:hover {
+  color: var(--antique-gold);
+  border-color: var(--faded-gold);
+}
+
+
+/* ── Introduction View ──────────────────────────────────────── */
+
+.intro-view {
+  display: none;
+  padding: calc(var(--nav-height) + var(--space-4xl)) var(--space-xl) var(--space-5xl);
+}
+
+.intro-view.active {
+  display: block;
+}
+
+.intro-view-inner {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+}
+
+.intro-header {
+  text-align: center;
+  margin-bottom: var(--space-4xl);
+}
+
+.intro-header-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 600;
+  color: var(--antique-gold);
+  margin-bottom: var(--space-lg);
+}
+
+.intro-header-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--parchment-dim);
+}
+
+.intro-section {
+  margin-bottom: var(--space-3xl);
+}
+
+.intro-section-heading {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--antique-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid rgba(122, 100, 50, 0.15);
+}
+
+.intro-section-content {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--parchment);
+  line-height: 1.9;
+}
+
+.intro-section-content p {
+  margin-bottom: 1.4em;
+}
+
+
+/* ── Footer ─────────────────────────────────────────────────── */
+
+.site-footer {
+  padding: var(--space-4xl) var(--space-xl);
+  text-align: center;
+  border-top: 1px solid rgba(122, 100, 50, 0.08);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.footer-text {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ash);
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+
+/* ── Focus States (Accessibility) ───────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--antique-gold);
+  outline-offset: 3px;
+}
+
+.law-card:focus-visible {
+  outline: 2px solid var(--antique-gold);
+  outline-offset: -2px;
+  background: var(--charcoal);
+}
+
+
+/* ── Reduced Motion ─────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* ── View Transitions ───────────────────────────────────────── */
+
+.view-enter {
+  animation: viewFadeIn var(--duration-slow) var(--ease-out) forwards;
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered card entrance */
+.law-card {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: cardFadeIn var(--duration-base) var(--ease-out) forwards;
+}
+
+@keyframes cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ── Responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .hero {
+    padding: var(--space-4xl) var(--space-lg);
+  }
+
+  .laws-index {
+    padding: var(--space-3xl) var(--space-md);
+  }
+
+  .law-card {
+    padding: var(--space-lg) var(--space-md);
+    gap: var(--space-md);
+  }
+
+  .law-card-number {
+    font-size: 1.1rem;
+    min-width: 36px;
+  }
+
+  .law-detail,
+  .intro-view {
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+
+  .law-nav {
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .law-nav-link {
+    max-width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+
+  .law-nav-link.next {
+    text-align: center;
+    align-items: center;
+  }
+
+  .nav-brand-text {
+    display: none;
+  }
+
+  .nav-brand-divider {
+    display: none;
+  }
+
+  .ornament-line {
+    width: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title-number {
+    font-size: 6rem;
+  }
+
+  .law-header-quote {
+    padding: var(--space-md) var(--space-lg);
+  }
+}
+
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--faded-gold);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--antique-gold);
+}
+
+
+/* ── Utility: Hide ──────────────────────────────────────────── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[aria-hidden="true"] {
+  /* Visual sections hidden from screen readers */
+}
