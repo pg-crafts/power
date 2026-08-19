@@ -7,7 +7,6 @@
     "content": "node build-content.js",
     "predev": "node build-content.js",
     "dev": "vite",
-    "prebuild": "node build-content.js",
     "build": "vite build",
     "preview": "vite preview"
   },
